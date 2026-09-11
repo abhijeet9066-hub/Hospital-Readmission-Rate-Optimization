@@ -1,23 +1,47 @@
--- Power BI DAX Measures for Hospital Readmission Rate Optimization
+Test Encounters =
+COUNTROWS(TestPredictions)
 
-Total Records = COUNTROWS('powerbi_fact_main')
+Observed Early Readmissions =
+SUM(TestPredictions[early_readmission])
 
-Distinct Entities = DISTINCTCOUNT('powerbi_fact_main'[id])
-
-Average Value = AVERAGE('powerbi_fact_main'[value])
-
-High Risk Count =
-CALCULATE(
-    [Total Records],
-    'powerbi_fact_main'[target] = 1
+Observed Early Readmission % =
+DIVIDE(
+    [Observed Early Readmissions],
+    [Test Encounters]
 )
 
-High Risk Rate =
-DIVIDE([High Risk Count], [Total Records])
+Flagged Encounters =
+SUM(TestPredictions[predicted_flag])
 
-YoY Change =
-VAR CurrentValue = [Total Records]
-VAR PreviousValue =
-    CALCULATE([Total Records], DATEADD('Calendar'[Date], -1, YEAR))
-RETURN
-DIVIDE(CurrentValue - PreviousValue, PreviousValue)
+Flagged Encounter % =
+DIVIDE(
+    [Flagged Encounters],
+    [Test Encounters]
+)
+
+Mean Predicted Probability =
+AVERAGE(TestPredictions[predicted_probability])
+
+Highest Risk Decile Readmission % =
+CALCULATE(
+    [Observed Early Readmission %],
+    TestPredictions[risk_decile] = 10
+)
+
+Test ROC AUC =
+CALCULATE(
+    MAX(ModelMetrics[value]),
+    ModelMetrics[metric] = "roc_auc"
+)
+
+Test PR AUC =
+CALCULATE(
+    MAX(ModelMetrics[value]),
+    ModelMetrics[metric] = "pr_auc"
+)
+
+Selected Threshold =
+CALCULATE(
+    MAX(ModelMetrics[value]),
+    ModelMetrics[metric] = "selected_threshold"
+)

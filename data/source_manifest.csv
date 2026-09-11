@@ -1,0 +1,13 @@
+asset,layer,source_or_derivation,status,notes
+data/raw/diabetic_data.csv,raw,UCI dataset 296,downloaded,"Official UCI encounter dataset"
+data/raw/IDS_mapping.csv,raw,UCI dataset 296,downloaded,"Official categorical ID lookup file"
+data/raw/source_metadata.json,raw,src/01_extract_uci.py,generated,"Archive and file SHA-256 provenance"
+data/processed/test_predictions.csv,processed,src/02_build_readmission_model.py,generated,"Patient-disjoint test predictions and risk deciles"
+data/processed/split_membership.csv,processed,src/02_build_readmission_model.py,generated,"Hashed patient-group split audit"
+data/processed/model_metrics.csv,processed,src/02_build_readmission_model.py,generated,"Final holdout metrics"
+data/processed/threshold_analysis.csv,processed,src/02_build_readmission_model.py,generated,"Validation threshold diagnostics"
+data/processed/feature_coefficients.csv,processed,src/02_build_readmission_model.py,generated,"Logistic model coefficients"
+data/processed/risk_deciles.csv,processed,src/02_build_readmission_model.py,generated,"Test-set decile lift/capture analytics"
+data/processed/subgroup_performance.csv,processed,src/02_build_readmission_model.py,generated,"Age/gender/race model audit"
+data/processed/cohort_summary.csv,processed,src/02_build_readmission_model.py,generated,"Cohort and split counts"
+data/processed/hospital_readmission.sqlite,warehouse,src/03_build_sqlite.py,generated,"SQLite analytical warehouse"

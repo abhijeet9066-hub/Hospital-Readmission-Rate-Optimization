@@ -1,32 +1,89 @@
-# Power BI Dashboard Blueprint — Hospital Readmission Rate Optimization
+# Power BI Dashboard Blueprint
 
-## Data Source
-Import `data/processed/powerbi_fact_main.csv`.
+## Page 1 — Executive Readmission Overview
 
-## Model
-Create a Calendar table and relate it to the main date field.
+Cards:
 
-## Pages
+- test encounters
+- observed early-readmission rate
+- flagged encounter rate
+- ROC-AUC
+- PR-AUC
+- validation-selected threshold
 
-### 1. Executive Overview
-- KPI cards: Total Records, High Risk Rate, Average Value
-- Monthly trend line chart
-- Top categories bar chart
+Visible note:
 
-### 2. Deep-Dive Analysis
-- Slicers: date, region/category, segment
-- Matrix table with category performance
-- Drill-through page for individual case/entity
+> Historical 1999–2008 UCI holdout results. Not a prospectively validated clinical decision-support model.
 
-### 3. ML Insights
-- Prediction probability distribution
-- Feature importance bar chart
-- Confusion matrix table from model output
+## Page 2 — Risk Decile Prioritization
 
-### 4. Recommendations
-- Risk segments
-- Business/clinical actions
-- Monitoring plan
+Charts:
 
-## Design
-Use a clean blue/white executive theme. Keep 4–6 visuals per page.
+- observed readmission rate by risk decile
+- share of all test readmissions captured by decile
+- mean predicted probability by decile
+
+Decile 10 = highest predicted probability.
+
+## Page 3 — Patient & Encounter Profile
+
+Break down test outcomes / risk scores by:
+
+- age band
+- race
+- gender
+- time in hospital
+
+Use descriptive wording.
+
+## Page 4 — Prior Utilization Drivers
+
+Analyze:
+
+- prior inpatient visits
+- prior emergency visits
+- prior outpatient visits
+- number of diagnoses
+- medication count
+
+by risk decile and observed outcome.
+
+## Page 5 — Model Performance
+
+Show:
+
+- ROC-AUC
+- PR-AUC
+- precision
+- recall
+- F1
+- F2
+- specificity
+- confusion matrix
+
+Make clear that the threshold was selected on validation, not test data.
+
+## Page 6 — Subgroup Audit
+
+Show descriptive performance for:
+
+- age
+- gender
+- race
+
+Mandatory note:
+
+> This page audits model behavior. It is not a fairness certification and does not justify discriminatory use of protected characteristics.
+
+## Page 7 — Methodology & Limitations
+
+Show:
+
+- UCI DOI
+- historical period
+- patient-group-aware split
+- hospice/death exclusions
+- target definition
+- predictor exclusions
+- model type
+- external-validation limitation

@@ -1,0 +1,13 @@
+metric,value
+raw_encounters,101766.0
+excluded_death_hospice_encounters,2423.0
+modeling_encounters,99340.0
+unique_modeling_patients,69987.0
+early_readmission_encounters,11314.0
+early_readmission_prevalence,0.1138916851218039
+train_encounters,59841.0
+validation_encounters,19841.0
+test_encounters,19658.0
+train_patients,41991.0
+validation_patients,13998.0
+test_patients,13998.0
